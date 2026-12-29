@@ -2,7 +2,7 @@
 
 A contact form that sends each message to your email. A small Cloudflare Worker checks it on the server, so your keys and the inbox that receives the messages are never in the page.
 
-**What visitors see:** hints as they type, "Did you mean name@gmail.com?" for common typos, a character counter, and a clear message when something is wrong.
+**What visitors see:** hints as they type, suggestions for common typos in email addresses, a character counter, and a clear message when something is wrong.
 
 **What stops spam:** Cloudflare Turnstile (normally invisible), a hidden trap field, a limit per minute, a limit per day, and strict checks on every field.
 
