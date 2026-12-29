@@ -1,5 +1,7 @@
 # 🧩 Website features
 
+[![Tests](https://github.com/itifas/website-features/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/itifas/website-features/actions/workflows/tests.yml)
+[![Latest release](https://img.shields.io/github/v/release/itifas/website-features)](https://github.com/itifas/website-features/releases/latest)
 [![Seen on: iakovostifas.com](https://img.shields.io/badge/seen%20on-iakovostifas.com-brightgreen)](https://iakovostifas.com)
 ![HTML, CSS and JavaScript](https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-no%20framework-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -26,7 +28,7 @@ flowchart LR
     D --> E(["🚀 Publish"])
 ```
 
-1. **Download** this repository: press the green **Code** button, then **Download ZIP**. Or use Git:
+1. **Download** the [latest release](https://github.com/itifas/website-features/releases/latest): choose **Source code (zip)**. Or use Git:
 
    ```sh
    git clone https://github.com/itifas/website-features.git
@@ -129,8 +131,9 @@ The example pages were tested in Chromium, at desktop and phone sizes, in light 
 
 ## Help and problems
 
-- **A question or a bug:** [open an issue](https://github.com/itifas/website-features/issues).
+- **A question or a bug:** [open an issue](https://github.com/itifas/website-features/issues/new/choose).
 - **A security problem:** please [report it privately](https://github.com/itifas/website-features/security/advisories/new), not in a public issue.
+- **A fix of your own:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

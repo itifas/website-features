@@ -1,0 +1,11 @@
+name: Question or idea
+description: Ask for help, or suggest an improvement
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to ask or suggest?
+      description: Please don't post keys, passwords or real email addresses.
+    validations:
+      required: true

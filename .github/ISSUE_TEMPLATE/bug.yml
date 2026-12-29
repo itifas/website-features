@@ -1,0 +1,39 @@
+name: Something doesn't work
+description: Report a problem with one of the features
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't post keys, passwords or real email addresses.
+        For a security problem, use [private reporting](https://github.com/itifas/website-features/security/advisories/new) instead.
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Which feature?
+      options:
+        - Contact form
+        - Light and dark theme
+        - Drop-downs that close themselves
+        - Site check
+        - The guides or the README
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see the problem
+      placeholder: |
+        1. Open the example page
+        2. ...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone

@@ -1,0 +1,56 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contact-form:
+    name: Contact form
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Runs the Worker with fake services: no network and no email.
+      - run: node contact-form/test-contact.mjs
+
+  site-check:
+    name: Site check (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: The example's mistakes are found
+        run: |
+          if node site-check/check-site.mjs site-check/example; then
+            echo "The example has mistakes on purpose, but none were found."
+            exit 1
+          fi
+      - name: The mistakes are repaired
+        run: |
+          node site-check/check-site.mjs site-check/example --fix
+          node site-check/check-site.mjs site-check/example
+
+  scripts:
+    name: Page scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Every script can be read without errors
+        run: |
+          for file in contact-form/public/contact-form.js theme/theme.js drop-downs/drop-downs.js; do
+            node --check "$file"
+          done
