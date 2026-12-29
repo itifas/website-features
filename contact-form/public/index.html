@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Contact form example</title>
+		<link rel="stylesheet" href="contact-form.css" />
+	</head>
+	<body>
+		<main>
+			<h1>Contact form example</h1>
+
+			<!-- Copy from here. Change data-email, data-sitekey and the privacy text. -->
+			<form class="contact-form" action="/api/contact" method="post" data-email="contact@your-site.example" novalidate>
+				<!-- Spam trap: people never see it. -->
+				<div class="form-trap" aria-hidden="true">
+					<label for="c-website">Website</label>
+					<input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+				</div>
+				<div class="field">
+					<label for="c-name">Your name</label>
+					<input id="c-name" name="Name" type="text" autocomplete="name" maxlength="100" required aria-describedby="c-name-hint" />
+					<p class="field-hint" id="c-name-hint"></p>
+				</div>
+				<div class="field">
+					<label for="c-email">Email address</label>
+					<input id="c-email" name="Email" type="email" autocomplete="email" maxlength="254" required aria-describedby="c-email-hint" />
+					<p class="field-hint" id="c-email-hint"></p>
+				</div>
+				<div class="field field-wide">
+					<label for="c-message">Message</label>
+					<textarea id="c-message" name="Message" rows="5" maxlength="2000" aria-describedby="c-message-count" required></textarea>
+					<p class="field-count" id="c-message-count">2000 characters left</p>
+				</div>
+				<div class="form-actions">
+					<button class="button" type="submit"><span class="spinner" aria-hidden="true"></span><span class="button-label">Send message</span></button>
+					<p class="form-status" role="status" aria-live="polite"></p>
+					<p class="visually-hidden" id="c-field-live" aria-live="polite"></p>
+					<span class="visually-hidden" id="c-send-hint">Fill in the highlighted fields to send.</span>
+				</div>
+				<!-- This is Cloudflare's test key. It always passes, and only works with the test secret. -->
+				<div class="field-wide turnstile" id="c-turnstile" data-sitekey="1x00000000000000000000AA"></div>
+				<p class="form-privacy">Your name, email address and message are sent by email and used only to reply to you. Cloudflare Turnstile checks that a person, not a bot, is sending it.</p>
+			</form>
+			<!-- Copy to here. -->
+		</main>
+		<script src="contact-form.js"></script>
+	</body>
+</html>

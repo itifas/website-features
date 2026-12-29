@@ -1,0 +1,99 @@
+/* 1. The colours. Change the values, then use them anywhere as var(--name).
+   The dark set is written twice on purpose: the first copy is for visitors
+   without JavaScript, the second for the theme button. Keep them the same. */
+:root {
+	--page: #f3f5f8;
+	--card: #ffffff;
+	--text: #17202c;
+	--link: #1c6683;
+	--line: #cfd6df;
+	--focus: #be3428;
+	color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		--page: #18263a;
+		--card: #20314a;
+		--text: #e8edf3;
+		--link: #6cbbd6;
+		--line: #33475f;
+		--focus: #f2a93b;
+		color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--page: #18263a;
+	--card: #20314a;
+	--text: #e8edf3;
+	--link: #6cbbd6;
+	--line: #33475f;
+	--focus: #f2a93b;
+	color-scheme: dark;
+}
+
+/* 2. The button: a moon in the light theme, a sun in the dark one. */
+.theme {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--text);
+	cursor: pointer;
+}
+.theme svg {
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.theme .i-sun,
+:root[data-theme="dark"] .theme .i-moon {
+	display: none;
+}
+:root[data-theme="dark"] .theme .i-sun {
+	display: block;
+}
+/* The button does nothing without JavaScript, so hide it then. */
+:root:not([data-theme]) .theme {
+	display: none;
+}
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+}
+
+/* 3. The example page. Leave this part out when you copy. */
+body {
+	max-width: 40rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+	background: var(--page);
+	color: var(--text);
+	font: 400 1.0625rem / 1.6 system-ui, sans-serif;
+}
+header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+h1 {
+	margin: 0;
+	line-height: 1.2;
+}
+a {
+	color: var(--link);
+}
+.card {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: var(--card);
+}

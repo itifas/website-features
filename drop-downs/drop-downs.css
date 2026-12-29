@@ -1,0 +1,80 @@
+/* Drop-downs. Browsers without ::details-content or interpolate-size open and
+   close them at once, without the animation. */
+.drop {
+	border-top: 1px solid var(--drop-line, #808995);
+	border-bottom: 1px solid var(--drop-line, #808995);
+	interpolate-size: allow-keywords;
+}
+.drop summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 44px;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.drop summary::-webkit-details-marker {
+	display: none;
+}
+.drop-body {
+	padding-bottom: 14px;
+}
+.chevron {
+	flex: none;
+	width: 1.1em;
+	height: 1.1em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 300ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.drop[open] .chevron {
+	transform: rotate(180deg);
+}
+.drop::details-content {
+	height: 0;
+	overflow: clip;
+	transition: height 350ms cubic-bezier(0.2, 0.75, 0.2, 1), content-visibility 350ms allow-discrete;
+}
+.drop[open]::details-content {
+	height: auto;
+}
+/* Closed by the script while off screen: no animation. */
+.drop.is-instant::details-content,
+.drop.is-instant .chevron {
+	transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.drop::details-content,
+	.chevron {
+		transition: none;
+	}
+}
+
+/* The example page. Leave this part out when you copy. */
+:root {
+	color-scheme: light dark;
+}
+body {
+	margin: 0;
+	font: 400 1.0625rem / 1.6 system-ui, sans-serif;
+}
+header {
+	position: sticky;
+	top: 0;
+	padding: 1rem;
+	background: Canvas;
+	border-bottom: 1px solid #808995;
+	font-weight: 700;
+}
+main {
+	max-width: 40rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+}
+.filler {
+	min-height: 60vh;
+}

@@ -1,0 +1,344 @@
+/* Contact form. Change the colours here: first light, then dark (twice: once
+   for the system setting, once for a theme button that sets data-theme). */
+:root {
+	--form-page: #f3f5f8; /* page background */
+	--form-field: #ffffff; /* inside of the fields */
+	--form-ink: #17202c; /* text */
+	--form-faded: #4f5b6b; /* quieter text */
+	--form-accent: #be3428; /* Send button */
+	--form-on-accent: #ffffff; /* text on the button */
+	--form-focus: #1c6683; /* focus ring and "Message sent" */
+	--form-edge: #808995; /* field border */
+	--form-ok: #1f6e3d;
+	--form-warn: #8a5a00;
+	--form-danger: #be3428;
+	color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		--form-page: #18263a;
+		--form-field: #20314a;
+		--form-ink: #e8edf3;
+		--form-faded: #a9b6c6;
+		--form-accent: #f2a93b;
+		--form-on-accent: #18263a;
+		--form-focus: #6cbbd6;
+		--form-edge: #768495;
+		--form-ok: #6fd08c;
+		--form-warn: #f2c94c;
+		--form-danger: #ff8577;
+		color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--form-page: #18263a;
+	--form-field: #20314a;
+	--form-ink: #e8edf3;
+	--form-faded: #a9b6c6;
+	--form-accent: #f2a93b;
+	--form-on-accent: #18263a;
+	--form-focus: #6cbbd6;
+	--form-edge: #768495;
+	--form-ok: #6fd08c;
+	--form-warn: #f2c94c;
+	--form-danger: #ff8577;
+	color-scheme: dark;
+}
+
+/* The example page itself. Leave this block out when you copy the form. */
+body {
+	margin: 0;
+	background: var(--form-page);
+	font: 400 1.0625rem / 1.6 system-ui, sans-serif;
+}
+main {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+	color: var(--form-ink);
+}
+
+/* The form. */
+.contact-form,
+.contact-form * {
+	box-sizing: border-box;
+}
+.contact-form p {
+	margin: 0;
+}
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+.contact-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 18px 20px;
+	color: var(--form-ink);
+}
+.field {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+.field-wide,
+.form-actions {
+	grid-column: 1 / -1;
+}
+.field label {
+	font-weight: 600;
+	font-size: 1rem;
+}
+.field input,
+.field textarea {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid var(--form-edge);
+	border-radius: 6px;
+	background: var(--form-field);
+	color: var(--form-ink);
+	font: inherit;
+}
+/* The message box can be made taller, never wider, and only between its
+   default height (5 lines: 5 × 1.6em line height + padding and border) and
+   min(480px, 60vh). Longer text scrolls inside the box. */
+.field textarea {
+	resize: vertical;
+	min-height: calc(8em + 26px);
+	max-height: min(480px, 60vh);
+	overflow-y: auto;
+}
+.field-count {
+	justify-self: end;
+	color: var(--form-faded);
+	font-size: 0.875rem;
+	font-variant-numeric: tabular-nums;
+}
+/* Counter colours: grey, then yellow with 500 left, red with 100 left. */
+.field-count.is-warn {
+	color: var(--form-warn);
+	font-weight: 600;
+}
+.field-count.is-danger {
+	color: var(--form-danger);
+	font-weight: 700;
+}
+.field textarea.is-full {
+	border-color: var(--form-danger);
+}
+/* Live checks on the name and email fields: the border colour and a hint
+   in words under the field (never colour alone). The hint keeps one line of
+   space so the form doesn't jump as it appears. */
+.field-hint {
+	min-height: 1.4em;
+	color: var(--form-faded);
+	font-size: 0.875rem;
+	line-height: 1.4;
+}
+.field input.is-bad {
+	border-color: var(--form-danger);
+	box-shadow: inset 0 0 0 1px var(--form-danger);
+}
+.field input.is-warn {
+	border-color: var(--form-warn);
+	box-shadow: inset 0 0 0 1px var(--form-warn);
+}
+.field input.is-ok {
+	border-color: var(--form-ok);
+}
+/* While a checked field has focus, its focus ring takes the state colour,
+   so the amber focus ring of the dark theme can't be mistaken for a warning. */
+.field input.is-bad:focus-visible {
+	outline-color: var(--form-danger);
+}
+.field input.is-warn:focus-visible {
+	outline-color: var(--form-warn);
+}
+.field input.is-ok:focus-visible {
+	outline-color: var(--form-ok);
+}
+.field textarea.is-bad {
+	border-color: var(--form-danger);
+	box-shadow: inset 0 0 0 1px var(--form-danger);
+}
+.field textarea.is-bad:focus-visible {
+	outline-color: var(--form-danger);
+}
+/* Send button. */
+.button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	min-height: 48px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--form-accent);
+	color: var(--form-on-accent);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.button:hover {
+	filter: brightness(1.08);
+}
+/* Send button before the form is ready: a faded colour with readable text
+   (at least 4.5:1 in both themes), but still a real button
+   that can be focused and pressed (it then shakes and points to the fields
+   to fix). It never moves away from the pointer. */
+.button.is-blocked {
+	background: color-mix(in srgb, var(--form-accent) 45%, var(--form-page));
+	color: var(--form-ink);
+	cursor: not-allowed;
+}
+.button.is-blocked:hover {
+	filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.button {
+		transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+	}
+	.button.is-shaking {
+		animation: shake 0.4s ease;
+	}
+	.button.is-popping {
+		animation: pop 0.2s ease-out;
+	}
+}
+@keyframes shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	20%,
+	60% {
+		transform: translateX(-5px);
+	}
+	40%,
+	80% {
+		transform: translateX(5px);
+	}
+}
+@keyframes pop {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.06);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+.field-hint.is-bad {
+	color: var(--form-danger);
+	font-weight: 600;
+}
+.field-hint.is-warn {
+	color: var(--form-warn);
+	font-weight: 600;
+}
+.field-hint.is-ok {
+	color: var(--form-ok);
+}
+.field-hint .suggest {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+/* Turnstile widget: takes no space and stays out of sight unless Cloudflare
+   asks the visitor to tick a check. Not display:none, so it can still run. */
+.turnstile {
+	height: 0;
+	max-width: 100%;
+	overflow: hidden;
+}
+.turnstile.is-interactive {
+	height: auto;
+	overflow: visible;
+}
+/* Form fields get a blue focus ring, so a neutral field can't be mistaken
+   for an error (light theme) or a warning (dark theme). */
+.field input:focus-visible,
+.field textarea:focus-visible {
+	outline: 3px solid var(--form-focus);
+	outline-offset: 1px;
+}
+.form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 20px;
+}
+.form-status {
+	flex-basis: 100%;
+	color: var(--form-faded);
+	font-size: 1rem;
+	max-width: 44ch;
+}
+.form-status:empty {
+	display: none;
+}
+/* Send button while the message is on its way: a spinner beside
+   the label. With reduced motion the ring is shown without turning. */
+.button .spinner {
+	display: none;
+	width: 1em;
+	height: 1em;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	flex: none;
+}
+.button.is-loading .spinner {
+	display: inline-block;
+}
+/* Busy, not broken: less faded than a plain disabled button. */
+.button.is-loading:disabled {
+	opacity: 0.85;
+	cursor: progress;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.button.is-loading .spinner {
+		animation: spin 0.8s linear infinite;
+	}
+}
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+/* Spam trap: hidden from people, filled in only by bots. */
+.form-trap {
+	position: absolute;
+	left: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+.form-status.is-success {
+	color: var(--form-focus);
+}
+.form-status.is-error {
+	color: var(--form-danger);
+}
+.contact-form .form-privacy {
+	grid-column: 1 / -1;
+	color: var(--form-faded);
+	font-size: 0.95rem;
+	max-width: 60ch;
+}
+@media (max-width: 640px) {
+	.contact-form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

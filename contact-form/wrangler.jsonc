@@ -1,0 +1,36 @@
+{
+	"name": "contact-form",
+	"main": "worker.js",
+	"compatibility_date": "2026-09-22",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		// Only the form's address runs worker.js. Everything else is a plain file.
+		"run_worker_first": ["/api/*"]
+	},
+	// Change all four. These are visible settings, not secrets.
+	"vars": {
+		// Every address people open your site at, with commas, without https://
+		"SITE_HOSTS": "your-site.example,www.your-site.example",
+		// Where the messages arrive. Visitors never see it.
+		"CONTACT_EMAIL": "you@your-site.example",
+		// The sender. The domain must be verified in Resend.
+		"EMAIL_FROM": "Website <contact@your-site.example>",
+		// Shown to visitors when the form can't send.
+		"DIRECT_EMAIL": "contact@your-site.example"
+	},
+	// At most 5 messages per visitor per minute (per Cloudflare location).
+	// namespace_id is any whole number you don't use for another limit.
+	"ratelimits": [
+		{
+			"name": "CONTACT_LIMITER",
+			"namespace_id": "1001",
+			"simple": { "limit": 5, "period": 60 }
+		}
+	],
+	// Daily caps: the limits themselves are at the top of worker.js.
+	"durable_objects": {
+		"bindings": [{ "name": "CONTACT_COUNTER", "class_name": "ContactCounter" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContactCounter"] }]
+}
